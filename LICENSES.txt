@@ -1,0 +1,17 @@
+2026 엔딩 크레딧
+© 2026 sigmoidx0. All rights reserved.
+
+이 사이트에서 쓰는 오픈소스 / Third-party notices
+=================================================
+
+Mediabunny
+  https://github.com/Vanilagy/mediabunny
+  Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/)
+  Source code: https://github.com/Vanilagy/mediabunny
+  Used unmodified, to encode the video in the browser (assets/src-*.js).
+
+Fonts, loaded from Google Fonts, SIL Open Font License 1.1 (https://openfontlicense.org)
+  Nanum Myeongjo — https://fonts.google.com/specimen/Nanum+Myeongjo
+  Noto Sans KR   — https://fonts.google.com/noto/specimen/Noto+Sans+KR
+  Do Hyeon       — https://fonts.google.com/specimen/Do+Hyeon
+  Jua            — https://fonts.google.com/specimen/Jua

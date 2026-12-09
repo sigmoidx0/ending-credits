@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0c">
+<!-- The page is dark by design; tells browsers with forced dark modes (Whale, Samsung Internet) not to recolor it. -->
+<meta name="color-scheme" content="dark">
+<title>2026 엔딩 크레딧</title>
+<meta name="description" content="올해 내 인생에 출연한 친구들을 영화 엔딩 크레딧으로. 인스타 스토리용 세로 영상으로 만들어요.">
+<link rel="icon" href="/ending-credits/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/ending-credits/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/ending-credits/apple-touch-icon.png">
+<!-- Link previews (KakaoTalk, Instagram DM, ...). https://sigmoidx0.github.io/ending-credits is filled in at build time from
+     the SITE_URL environment variable (see vite.config.js); scrapers need absolute URLs. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 엔딩 크레딧">
+<meta property="og:title" content="2026 엔딩 크레딧">
+<meta property="og:description" content="올해 내 인생에 출연한 친구들을 영화 엔딩 크레딧으로 올려요.">
+<meta property="og:url" content="https://sigmoidx0.github.io/ending-credits/">
+<meta property="og:image" content="https://sigmoidx0.github.io/ending-credits/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/ending-credits/assets/index-CSLqZtUa.js"></script>
+  <link rel="stylesheet" crossorigin href="/ending-credits/assets/index-DIr1DMYM.css">
+</head>
+<body>
+<!-- Shown by inapp.js inside KakaoTalk / Instagram / ... browsers, which block saving the video. -->
+<div class="inapp" id="inapp" role="alert" hidden></div>
+<!-- Someone's credits received through an invite link (invite.js); covers the editor until closed. -->
+<section class="invite" id="invite" aria-labelledby="inv-t" hidden>
+<p class="inv-k">출연 확인</p>
+<h1 class="inv-t" id="inv-t"></h1>
+<div class="screen"><canvas id="inv-scr" aria-label="받은 엔딩 크레딧"></canvas>
+<button class="inv-start" id="inv-start" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><span></span></button>
+</div>
+<div class="player">
+<button class="ib" id="inv-restart" type="button" aria-label="처음부터" title="처음부터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+<button class="ib" id="inv-play" type="button"></button>
+</div>
+<div class="inv-acts">
+<button class="cta" id="inv-reply" type="button"></button>
+<button class="btn" id="inv-make" type="button"></button>
+</div>
+<p class="inv-note"></p>
+</section>
+<div class="app">
+
+<header class="head">
+<h1>2026 엔딩 크레딧</h1>
+<!-- <p>올해 내 인생에 출연한 친구들을 영화 크레딧으로 올려요.</p> -->
+</header>
+
+<section class="room" aria-label="미리보기">
+<div class="room-in">
+<div class="screen"><canvas id="scr" aria-label="엔딩 크레딧 미리보기"></canvas></div>
+<div class="player">
+<button class="ib" id="restart" type="button" aria-label="처음부터" title="처음부터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+<button class="ib" id="play" type="button"></button>
+</div>
+<div class="seg" id="fonts" role="group" aria-label="글꼴"></div>
+<!-- Phones only: the sheet starts below the screen, so point the way to it. -->
+<button class="btn start-edit" id="start-edit" type="button">내 크레딧 만들기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<!-- Moved under the sheet on phones (see main.js), so you make the video after filling it in. -->
+<div class="export-block" id="export-block">
+<div class="export">
+<button class="cta" id="rec" type="button">영상 만들기</button>
+<div class="prog" id="prog" hidden><i></i></div>
+<div class="stat" id="stat" aria-live="polite"></div>
+<p class="warn" id="too-long" hidden></p>
+</div>
+<div class="out" id="out"></div>
+<button class="link" id="copy" type="button">크레딧 텍스트 복사</button>
+</div>
+</div>
+</section>
+
+<main class="sheet" id="sheet">
+<div class="tools">
+<button class="tl" id="blank" type="button">예시 지우기</button>
+</div>
+
+<div class="list">
+<!-- Shown while the sheet still holds the untouched example (editor.js). -->
+<div class="sample-bar" id="sample-bar">
+<p>지금 보이는 크레딧은 <b>예시</b>예요.</p>
+<button class="btn red" type="button" id="sample-clear">내 크레딧 만들기</button>
+</div>
+<section class="card lead">
+<div class="card-h"><h2 class="card-t"><label for="f-lead">주연</label></h2></div>
+<div class="card-b"><input class="f lead-in" id="f-lead" autocomplete="off" maxlength="20" placeholder="내 이름"></div>
+</section>
+
+<div class="secs" id="secs"></div>
+
+<div class="adder">
+<select id="sec-pick" autocomplete="off" aria-label="추가할 섹션"></select>
+<input class="in" id="sec-custom" autocomplete="off" maxlength="20" placeholder="섹션 이름 (예: 올해의 빌런)" aria-label="새 섹션 이름" hidden>
+<button class="pill" type="button" id="sec-add">섹션 추가</button>
+</div>
+
+<section class="card closing">
+<div class="card-h"><h2 class="card-t">마지막 장면</h2></div>
+<div class="card-b">
+<div class="chips" id="endings" role="group" aria-label="마지막 문구"></div>
+<textarea id="f-closing" autocomplete="off" maxlength="120" placeholder="직접 쓸 문구" aria-label="직접 쓸 마지막 문구" hidden></textarea>
+<p class="hint">크레딧이 끝나고 화면 가운데 멈추는 문구예요.</p>
+<p class="hint">"쿠키 영상 있음"을 넣고 이 영상 다음 스토리로 올해의 사진이나 영상을 올릴 수 있어요.</p>
+</div>
+</section>
+<div id="export-slot"></div>
+<p class="foot">입력한 내용은 이 브라우저에만 저장돼요.<br>출연자에게 링크를 보낼 때만 크레딧이 저장되고, 60일 뒤 지워져요.<br><a href="LICENSES.txt">© 2026 sigmoidx0</a></p>
+</div>
+</main>
+
+</div>
+</body>
+</html>
